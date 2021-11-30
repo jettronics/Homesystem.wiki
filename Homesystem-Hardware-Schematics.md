@@ -1,4 +1,3 @@
-# Hardware Schematics
 ## Server Hardware
 [[https://github.com/jens-th-user/Homesystem/blob/main/Images/ServerHardware.png|alt=Server Hardware]]  
 ## Remote Controller
