@@ -1,5 +1,5 @@
 ## Server Hardware
-[[https://github.com/jens-th-user/Homesystem/blob/main/Images/ServerHardware.png|alt=Server Hardware]]  
+[[https://github.com/jens-th-user/Homesystem/blob/main/Images/ServerHardwareSchematic.png|alt=Server Hardware]]  
 ## Amplifier Hardware
 [[https://github.com/jens-th-user/Homesystem/blob/main/Images/AmplifierHardwareSupplySchematic.png|alt=Amplifier Supply Hardware]]  
 ## Remote Controller
