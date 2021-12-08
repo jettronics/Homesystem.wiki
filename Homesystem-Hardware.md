@@ -13,11 +13,14 @@ The ATTiny receive messages from remote devices or sensor devices over air by RX
 ## Amplifier Hardware
 The audio amplifier consists of the voltage supply and the stereo amplifier itself. 
 ### Voltage Supply
-The voltage supply schematic is shown below.    
+The voltage supply schematic is shown below.  
+  
 [[https://github.com/jens-th-user/Homesystem/blob/main/Images/AmplifierHardwareSupplySchematic.png|alt=Amplifier Supply Hardware]]  
 The stereo amplifier needs a voltage supply of 14.4V. To provide this voltage the high input voltage coming from transformer needs to be decreased by a switching regulator to a voltage level that can be regulated by a 12V linear controller. To get a constant 14.4V voltage level a 2.4V Z-diode will be insterted into the ground pin of the linear regulator.  
 To switch on or off the Voltage Supply part optocoupler will be used to receive the signal coming from Raspi.
 ### Stereo Amplifier
+The central unit of the amplifier is the TDA1553Q with a power of 22W. Sufficient for rooms like kitchen, bathroom, etc.  
+
 <img src="https://github.com/jens-th-user/Homesystem/blob/main/Images/AmplifierHardwareSchematic.jpg" width=400 align=left><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/>
 ## Sensor and Remote Devices
 <img src="https://github.com/jens-th-user/Homesystem/blob/main/Images/FS1000ATransmitter433MHz.png" width=150 align=left><br/><br/><br/><br/><br/><br/><br/><br/><br/>
