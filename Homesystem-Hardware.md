@@ -20,6 +20,7 @@ The stereo amplifier needs a voltage supply of 14.4V. To provide this voltage th
 To switch on or off the Voltage Supply part optocoupler will be used to receive the signal coming from Raspi.
 ### Stereo Amplifier
 The central unit of the amplifier is the TDA1553Q with a power of 22W. Sufficient for rooms like kitchen, bathroom, etc.  
+The switch mentioned as "stumm" can be replaced by a RC-network to suppress "blob" noise when switching on the amplifier.
 
 <img src="https://github.com/jens-th-user/Homesystem/blob/main/Images/AmplifierHardwareSchematic.jpg" width=400 align=left><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/>
 ## Sensor and Remote Devices
