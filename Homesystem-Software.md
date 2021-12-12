@@ -67,6 +67,66 @@ void Player::playStream( int iNumber )
 
 ## Node-RED Speech Control flow 
 [[https://github.com/jens-th-user/Homesystem/blob/main/Images/NodeREDAmazonEchoNodes.png|alt=Node-RED Speech Control flow]]  
-## Node-RED Alarm and Webradio flow 
-[[https://github.com/jens-th-user/Homesystem/blob/main/Images/NodeREDSmartPhoneNodes.png|alt=Node-RED Alarm and Webradio flow]]
+Followed the nodes using a code block  
 
+#### Connection change
+As soon as a connection change between Server application and Homesystem application happened status will be requested to update the remote devices like Smartphone etc.
+```java
+if( msg.payload == "change" )
+{
+    msg.payload = "radiostatusgetalarmstatus";
+}
+else
+{
+    msg.payload = "";
+}
+return msg;
+```
+#### Speech command nodes
+The nodes Bathroom and Kitchen uses following implementation (shown for Kitchen only):
+```java
+msg.payload = "Kitchen=" + msg.on + "; Volume=" + msg.percentage;
+return msg;
+```
+Volume plus and Volume minus are similiar to above with just one string for "volumeplus" and "volumeminus"
+
+## Node-RED Alarm and Webradio flow 
+[[https://github.com/jens-th-user/Homesystem/blob/main/Images/NodeREDSmartPhoneNodes.png|alt=Node-RED Alarm and Webradio flow]]  
+Followed the nodes using a code block
+
+### Playing activity status
+The nodes Bathroom activity and Kitchen actitvity uses following implementation (shown for Bathroom only):  
+```java
+if( msg.payload.includes("Bathroom: 1") === true )
+{
+    msg.background = "GREEN";
+}
+else
+if( msg.payload.includes("Bathroom: 0") === true )
+{
+    msg.background = "RED";
+}
+msg.payload = "";
+return msg;
+```
+The nodes for "Fill station" displays the actual station playing. This is done by following implementation (shown for #1 only):
+```java
+var stations = msg.payload.split(";");
+if( msg.payload.includes("Station: 1") === true )
+{
+    msg.background = "GREEN";
+}
+else
+{
+    msg.background = "GRAY";
+}
+msg.label = stations[2];
+msg.payload = "";
+return msg;
+```  
+### Alarm status
+The nodes Bathroom alarm, Kitchen alarm and Toilet alarm status uses following implementation (shown for Bathroom only):  
+```java
+msg.payload = msg.payload.includes("1: 0");
+return msg;
+```
