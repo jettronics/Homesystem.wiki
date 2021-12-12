@@ -1,7 +1,7 @@
 # Server Firmware
 The firmware is running on ATTiny26 connected via SPI to Raspberry PI board.
-## Device Data Transmission
-To transmit data over Air on 433MHz a line coding has to be defined. In our case the BiPhase Mark coding has been selected since the clock on receiver side can be easily derived.  
+## Wireless Data Transmission
+To transmit data wireless on 433MHz a line coding has to be defined. In our case the BiPhase Mark coding has been selected since the clock on receiver side can be easily derived.  
 
 [[https://github.com/jens-th-user/Homesystem/blob/main/Images/BiPhasMarkCode.png|alt=Bi Phase Mark Code]]  
 
@@ -17,4 +17,12 @@ Following message protocol has been defined:
 
 So it is possible to use up to 16 remote devices with a 2 Bit data range (4 values) which is sufficient to transmit Play commands like next, volumeup, etc. or e.g. Water detected. Total transmission length is 4.8ms.  
 To increase stable transmission 3 messages with same content has to be received (sender repeats message until event or status change). 
+
+## SPI data transmission
+Server software can read the received data by ATTiny26 over SPI. Following state machine shows the implementation on ATTiny26. 
+
+[[https://github.com/jens-th-user/Homesystem/blob/main/Images/ServerFirmwareStateMachine.png|alt=Server Firmware State Machine]]  
+
+SPI send register will be written on init and then updated in case of change.  
+The Server Software has to poll the SPI receive register to get all updates. 
 
