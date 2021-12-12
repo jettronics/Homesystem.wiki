@@ -3,7 +3,28 @@ Homesystem Server Software has been developed on a Raspberry 3 B+ controller boa
 
 [[https://github.com/jens-th-user/Homesystem/blob/main/Images/ServerSoftware.png|alt=Server Class Diagram]]  
 
-**Control** is the base class to implement all events and commands coming from outside (e.g. Remote controller). The specific task and process implementation will be provided by the derived classes **Remote**, **WaterAlarm** and **Client**. All events and commands will be buffered by a vector and then processed by following function:
+**Interpreter** is the base class to interprete all messages coming from outside and sending responses (e.g. Smartphone). The interpreter specific implementation have been realized by the derived classes **WebServer** for e.g. Smartphone communication, **WebCtrl** for Alexa speech commands and **RemoteCtrl** for Remote controller communication.  
+**ProcMessage** uses following pipe mechanism 
+```C++
+void ProcMessage::init(blocking_type clienttoserver, blocking_type servertoclient)
+{
+    pipe(pipeClientToServer);
+    pipe(pipeServerToClient);
+    
+    if( clienttoserver == UnblockingRead )
+    {
+        fcntl(pipeClientToServer[PipeRead], F_SETFL, O_NONBLOCK);
+    }
+    if( servertoclient == UnblockingRead )
+    {
+        fcntl(pipeServerToClient[PipeRead], F_SETFL, O_NONBLOCK);
+    }
+}
+```
+to decouple messages between Node-RED and C++ Homesystem applications. Formerly Apache Webserver has been used where a named socket **NamedSocketCom** connection was needed. This has been replaced by Noode-RED server where now a TCP connection is needed and implemented by **TcpSocketCom**.  
+The messages coming from Remote controller or Water sensor will be received by SPI messages implemented in **SpiMessage**. The HF transmission itself will be received by the ATTiny26 µC see Firmware description.
+
+**Control** is the base class to implement all events and commands coming from outside (e.g. Remote controller) via **Interpreter** class. The specific task and process implementation will be provided by the derived classes **Remote**, **WaterAlarm** and **Client**. All events and commands will be buffered by a vector and then processed by following function:
 ```C++
 void Control::process()
 {
