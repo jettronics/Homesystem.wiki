@@ -1,5 +1,9 @@
+# Server Firmware
+The firmware is running on ATTiny26 connected via SPI to Raspberry PI board.
 ## Device Data Transmission
+To transmit data over Air on 433MHz a line coding has to be defined. In our case the BiPhase Mark coding has been selected since the clock on receiver side can be easily derived.  
 [[https://github.com/jens-th-user/Homesystem/blob/main/Images/BiPhasMarkCode.png|alt=Bi Phase Mark Code]]  
+Following message protocol has been defined:  
 | Category | Bit length | duration | 
 | --- | --- | --- | 
 | Start | - | 5*240µs = 1.2ms |
@@ -8,5 +12,6 @@
 | Parity | 1 Bit | 1*480µs = 0.48ms |
 | Stop | - | 240µs = 0.24ms |
 
-Total transmission length is 4.8ms
+So it is possible to use up to 16 remote devices with a 2 Bit data range (4 values) which is sufficient to transmit Play commands like next, volumeup, etc. or e.g. Water detected. Total transmission length is 4.8ms.  
+To increase stable transmission 3 messages with same content has to be received (sender repeats message until event or status change). 
 
