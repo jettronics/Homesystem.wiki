@@ -18,7 +18,7 @@ Following message protocol has been defined:
 So it is possible to use up to 16 remote devices with a 2 Bit data range (4 values) which is sufficient to transmit Play commands like next, volumeup, etc. or e.g. Water detected. Total transmission length is 4.8ms.  
 To increase stable transmission 3 messages with same content has to be received (sender repeats message until event or status change). 
 
-## SPI data transmission
+## SPI Data Transmission
 Server software can read the received data by ATTiny26 over SPI. Following state machine shows the implementation on ATTiny26. 
 
 [[https://github.com/jens-th-user/Homesystem/blob/main/Images/ServerFirmwareStateMachine.png|alt=Server Firmware State Machine]]  
