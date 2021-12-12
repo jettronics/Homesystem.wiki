@@ -26,3 +26,7 @@ Server software can read the received data by ATTiny26 over SPI. Following state
 SPI send register will be written on init and then updated in case of change.  
 The Server Software has to poll the SPI receive register to get all updates. 
 
+# Detector Firmware
+## Control state machine
+[[https://github.com/jens-th-user/Homesystem/blob/main/Images/DetectorFirmwareStateMachine.png|alt=Detector Firmware State Machine]]  
+
