@@ -49,7 +49,22 @@ void Control::process()
     }
     return;
 }
+```  
+**Player** collects by dervied classes all Player specific commands and tasks. As player the music player daemon mpd and mpc is used and plays all Webradio stations stored in a play list as mp3 URLs.  
+```C++
+void Player::playStream( int iNumber )
+{
+    string strPlayerMessage;
+    
+    cout << "\nStream: " << iNumber << endl;
+    
+    status.iStream = iNumber;
+    status.strStation = stations[iNumber];
+    strPlayerMessage = "mpc play " + to_string(iNumber);
+    system( strPlayerMessage.data() );
+}
 ```
+
 ## Node-RED Speech Control flow 
 [[https://github.com/jens-th-user/Homesystem/blob/main/Images/NodeREDAmazonEchoNodes.png|alt=Node-RED Speech Control flow]]  
 ## Node-RED Alarm and Webradio flow 
