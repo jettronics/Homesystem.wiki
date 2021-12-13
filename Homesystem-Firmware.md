@@ -27,6 +27,9 @@ SPI send register will be written on init and then updated in case of change.
 The Server Software has to poll the SPI receive register to get all updates. 
 
 # Detector Firmware
-## Control state machine
+The Detector or Sensor device main function is to inform the Homesystem server application about any Alarms or Events. This will be done by following state machine:  
+
 [[https://github.com/jens-th-user/Homesystem/blob/main/Images/DetectorFirmwareStateMachine.png|alt=Detector Firmware State Machine]]  
+
+After waking up there are 3 different timers started. One for Power On (6s), one for Sound (1s) and one for sending messages (0.1s). As long as there is no further alarm condition the device go to sleep after 6s. Within this cycle the alarm sound will occur every second.  During sound inactive (after every second) 30 messages every 18ms will be sent.
 
