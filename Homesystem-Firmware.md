@@ -14,8 +14,9 @@ Following message protocol has been defined:
 | Data | 2 Bit | 2*480µs = 0.96ms |
 | Parity | 1 Bit | 1*480µs = 0.48ms |
 | Stop | - | 1*240µs = 0.24ms |
+| Idle | - | 5*240µs = 1.2ms |
 
-So it is possible to use up to 16 remote devices with a 2 Bit data range (4 values) which is sufficient to transmit Play commands like next, volumeup, etc. or e.g. Water detected. Total transmission length is 4.8ms.  
+So it is possible to use up to 16 remote devices with a 2 Bit data range (4 values) which is sufficient to transmit Play commands like next, volumeup, etc. or e.g. Water detected. Total transmission length inclusive Idle time is 6ms.  
 To increase stable transmission 3 messages with same content has to be received (sender repeats message until event or status change). 
 
 ## SPI Data Transmission
